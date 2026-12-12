@@ -1,0 +1,13 @@
+# Private configuration and user-generated inventory
+.env.local
+data/
+
+# Generated folders
+node_modules/
+.next/
+
+# Do not bulk-rewrite application sources without explicit user authorization
+app/
+components/
+lib/
+public/

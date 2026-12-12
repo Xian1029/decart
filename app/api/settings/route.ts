@@ -1,0 +1,5 @@
+import { NextResponse } from "next/server";
+import { readSettings, writeSettings } from "../../../lib/settings";
+export const runtime = "nodejs";
+export async function GET() { const s = await readSettings(); return NextResponse.json({ brands: s.brands, garments: s.garments, homeUploadEnabled: s.homeUploadEnabled, hasApiKey: Boolean(s.apiKey || process.env.DECART_API_KEY) }, { headers: { "Cache-Control": "no-store, max-age=0" } }); }
+export async function POST(request: Request) { const current = await readSettings(); const body = await request.json(); const next = { ...current, brands: Array.isArray(body.brands) ? body.brands.filter((x: unknown) => typeof x === "string" && x.trim()).map((x: string) => x.trim()) : current.brands, garments: Array.isArray(body.garments) ? body.garments : current.garments, homeUploadEnabled: typeof body.homeUploadEnabled === "boolean" ? body.homeUploadEnabled : current.homeUploadEnabled, apiKey: typeof body.apiKey === "string" && body.apiKey.trim() ? body.apiKey.trim() : current.apiKey }; await writeSettings(next); return NextResponse.json({ ok: true }, { headers: { "Cache-Control": "no-store, max-age=0" } }); }

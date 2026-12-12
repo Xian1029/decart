@@ -1,0 +1,16 @@
+services:
+  tryon:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: chuan-da-tryon
+    ports:
+      - "3001:3001"
+    env_file:
+      - .env.local
+    environment:
+      NODE_ENV: production
+      PORT: 3001
+    volumes:
+      - ./data:/app/data
+    restart: unless-stopped

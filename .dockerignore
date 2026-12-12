@@ -1,0 +1,8 @@
+.env.local
+data
+node_modules
+.next
+outputs
+work
+.git
+.DS_Store
